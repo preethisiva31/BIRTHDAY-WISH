@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Reveal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(180deg,#050816,#111a3a);
+    color:white;
+    text-align:center;
+}
+
+/* INTRO */
+#intro{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+button{
+    padding:14px 25px;
+    background:gold;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MEMORY BOX */
+.memory{
+    display:none;
+    margin:30px auto;
+    max-width:500px;
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:15px;
+    animation:fade 1s ease;
+}
+
+img{
+    width:100%;
+    border-radius:10px;
+}
+
+h1,h2{
+    color:gold;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>💛 A Memory Will Reveal Slowly...</h1>
+    <button onclick="startReveal()">Start Memory 🎁</button>
+</div>
+
+<h1 id="title" style="display:none;">🏏 Surya Memory</h1>
+
+<div id="m1" class="memory">
+    <h2>Memory 1</h2>
+    <img src="images/1.jpg">
+</div>
+
+<div id="m2" class="memory">
+    <h2>Memory 2</h2>
+    <img src="images/2.jpg">
+</div>
+
+<div id="m3" class="memory">
+    <h2>Memory 3</h2>
+    <img src="images/3.jpg">
+</div>
+
+<div id="final" class="memory">
+    <h2>💌 Final Message</h2>
+    <p>Some memories are not shown all at once… they are felt slowly.</p>
+    <h2>🎉 Happy Birthday</h2>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<script>
+function startReveal(){
+
+    document.getElementById("intro").style.display="none";
+    document.getElementById("title").style.display="block";
+
+    let music=document.getElementById("music");
+    music.play().catch(()=>{});
+
+    setTimeout(()=>{ document.getElementById("m1").style.display="block"; }, 1000);
+    setTimeout(()=>{ document.getElementById("m2").style.display="block"; }, 3000);
+    setTimeout(()=>{ document.getElementById("m3").style.display="block"; }, 5000);
+    setTimeout(()=>{ document.getElementById("final").style.display="block"; }, 7000);
+
+}
+</script>
+
+</body>
+</html>
